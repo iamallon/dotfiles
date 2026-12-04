@@ -20,6 +20,11 @@ sudo xbps-install -y git starship zoxide eza nano btop emacs-pgtk ripgrep
 # Compilers & misc.
 sudo xbps-install -y go clang gdb make ruby ruby-devel
 
+# Bluetooth.
+sudo xbps-install -y bluez
+sudo ln -s /etc/sv/bluetoothd /var/service/
+sudo usermod -a -G bluetooth $USER
+
 # Audio & misc.
 sudo xbps-install -y pulse-audio alsa-plugin-pulseaudio pulseaudio-utils
 
