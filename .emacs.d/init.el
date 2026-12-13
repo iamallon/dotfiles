@@ -6,6 +6,7 @@
 (add-to-list 'default-frame-alist '(alpha-background . 85))
 (add-to-list 'default-frame-alist '(fullscreen . maximized))
 
+(global-auto-revert-mode 1)
 (global-display-line-numbers-mode 1)
 (delete-selection-mode 1)
 (recentf-mode 1)
