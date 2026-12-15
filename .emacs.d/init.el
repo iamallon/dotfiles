@@ -6,6 +6,17 @@
 (add-to-list 'default-frame-alist '(alpha-background . 85))
 (add-to-list 'default-frame-alist '(fullscreen . maximized))
 
+;; Make sure dabbrev is loaded eagerly
+;; so that completions work without
+;; needing to run completion-at-point.
+(require 'dabbrev)
+
+(add-hook 'completion-at-point-functions  #'dabbrev-capf)
+(setq completion-preview-minimum-symbol-length 2)
+(setq dabbrev-case-fold-search nil)
+(global-completion-preview-mode 1)
+(fido-mode 1)
+
 (global-auto-revert-mode 1)
 (global-display-line-numbers-mode 1)
 (delete-selection-mode 1)
