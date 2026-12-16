@@ -10,17 +10,22 @@
 ;; so that completions work without
 ;; needing to run completion-at-point.
 (require 'dabbrev)
-
-(add-hook 'completion-at-point-functions  #'dabbrev-capf)
-(setq completion-preview-minimum-symbol-length 2)
 (setq dabbrev-case-fold-search nil)
+(add-hook 'completion-at-point-functions  #'dabbrev-capf)
+
+;; Make sure completion-preview is loaded eagerly
+;; so that we do not get errors on keymap-set.
+(require 'completion-preview)
+(setq completion-preview-minimum-symbol-length 2)
+(keymap-set completion-preview-active-mode-map "M-n" #'completion-preview-next-candidate)
+(keymap-set completion-preview-active-mode-map "M-p" #'completion-preview-prev-candidate)
 (global-completion-preview-mode 1)
-(fido-mode 1)
 
 (global-auto-revert-mode 1)
 (global-display-line-numbers-mode 1)
 (delete-selection-mode 1)
 (recentf-mode 1)
+(fido-mode 1)
 (electric-pair-mode 1)
 (editorconfig-mode 1)
 (etags-regen-mode 1)
